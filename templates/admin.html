@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Meet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Campus Meet</h1>
+            <p>Administration Dashboard</p>
+        </header>
+
+        <section class="card">
+            <div class="dashboard-heading">
+                <h2>Student Management</h2>
+                <button id="admin-logout" class="secondary">Logout</button>
+            </div>
+
+            <h3>Total registered students</h3>
+            <p id="student-count">Loading...</p>
+
+            <input id="admin-search"
+                   type="search"
+                   placeholder="Search name, matric number or department">
+
+            <p id="admin-message" role="status"></p>
+
+            <div id="admin-students"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

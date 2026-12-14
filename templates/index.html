@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Meet | Student Connect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Campus Meet</h1>
+            <p>Your campus, your people, your community.</p>
+        </header>
+
+        <section id="auth-section">
+            <div class="card">
+                <div class="tabs">
+                    <button id="login-tab" class="active">Login</button>
+                    <button id="register-tab">Register</button>
+                </div>
+
+                <form id="login-form">
+                    <h2>Welcome back</h2>
+                    <input name="email" type="email" placeholder="Email address" required>
+                    <input name="password" type="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+
+                <form id="register-form" hidden>
+                    <h2>Create your student account</h2>
+                    <input name="full_name" placeholder="Full name" required>
+                    <input name="matric_number" placeholder="Matriculation number" required>
+                    <input name="department" placeholder="Department" required>
+                    <input name="email" type="email" placeholder="Email address" required>
+                    <input name="password" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
+                    <button type="submit">Create account</button>
+                </form>
+
+                <p id="auth-message" role="status"></p>
+            </div>
+        </section>
+
+        <section id="dashboard" hidden>
+            <div class="card">
+                <div class="dashboard-heading">
+                    <h2>Student Dashboard</h2>
+                    <button id="logout-button" class="secondary">Logout</button>
+                </div>
+                <p id="welcome-message"></p>
+            </div>
+
+            <div class="card">
+                <h2>My Profile</h2>
+                <form id="profile-form">
+                    <label for="profile-full-name">Full name</label>
+                    <input id="profile-full-name" name="full_name" required maxlength="100">
+
+                    <label for="profile-matric">Matriculation number</label>
+                    <input id="profile-matric" readonly>
+
+                    <label for="profile-department">Department</label>
+                    <input id="profile-department" name="department" required maxlength="100">
+
+                    <button type="submit">Save profile</button>
+                    <p id="profile-message" role="status"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Student Directory</h2>
+                <input id="student-search" placeholder="Search by name">
+                <input id="department-filter" placeholder="Filter by department">
+                <div id="directory-list"></div>
+            </div>
+
+            <div class="card">
+                <h2>Campus Posts</h2>
+                <form id="post-form">
+                    <textarea id="post-content" maxlength="2000" placeholder="Share something with campus..." required></textarea>
+                    <button type="submit">Publish post</button>
+                </form>
+                <div id="posts-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
